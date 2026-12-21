@@ -41,8 +41,8 @@ main{margin-left:104px;min-height:100vh}.topbar{height:86px;display:flex;align-i
 <a class="logo" href="#home" aria-label="GView home"><img src="assets/gview-logo.svg" alt="GView logo"></a>
 <nav class="rail-links">
 <a class="rail-link active" href="#home"><span class="ico">⌂</span>Home</a>
-<a class="rail-link" href="#movies"><span class="ico">▣</span>Movies</a>
-<a class="rail-link" href="#series"><span class="ico">▤</span>Series</a>
+
+<a class="rail-link" href="#series-library"><span class="ico">▤</span>Web Series</a>
 <a class="rail-link" href="#latest"><span class="ico">▣</span>Latest</a>
 <a class="rail-link" href="#categories"><span class="ico">✧</span>Explore</a>
 <a class="rail-link" href="#plans"><span class="ico">♡</span>My Plan</a>
@@ -66,15 +66,15 @@ main{margin-left:104px;min-height:100vh}.topbar{height:86px;display:flex;align-i
 <div class="hero-label">THE G VIEW ORIGINAL COLLECTION</div>
 <h1>THE LAST <em>EMPIRE</em></h1>
 <p class="hero-desc">A kingdom on the edge. A promise written in fire. Enter a world where every choice changes the story.</p>
-<div class="meta"><span class="tag hot">NEW SERIES</span><span class="tag">4K ULTRA HD</span><span class="tag">HINDI</span><span>Drama · 8 Episodes</span></div>
-<div class="hero-actions"><button class="btn-primary" onclick="notify('Video playback is a preview until streaming is connected.')">▶ &nbsp; WATCH NOW</button><button class="btn-ghost" onclick="notify('Added to your preview list.')">＋ &nbsp; MY LIST</button></div>
+<div class="meta"><span class="tag hot">WEB SERIES</span><span class="tag">EPISODE 1 FREE</span><span class="tag">4K ULTRA HD</span><span class="tag">HINDI</span><span>Drama · 8 Episodes · Episode 1 Free</span></div>
+<div class="hero-actions"><button class="btn-primary" onclick="notify('Episode 1 is free. Video playback will start when streaming is connected.')">▶ &nbsp; WATCH NOW</button><button class="btn-ghost" onclick="notify('Added to your preview list.')">＋ &nbsp; MY LIST</button></div>
 </div><div class="hero-index"><i></i><i></i><i></i><i></i></div>
 </section>
 <section class="section" id="categories">
 <div class="section-head"><div><div class="section-title"><h2>Explore the universe</h2></div><div class="section-sub">PICK YOUR NEXT WORLD</div></div><button class="view-all" onclick="notify('Explore all GView categories.')">EXPLORE ↗</button></div>
 <div class="category-orbit">
-<a class="category" href="#movies" style="--tone:#ff8a36"><span class="symbol">▣</span><b>Movies</b></a>
-<a class="category" href="#series" style="--tone:#a36cff"><span class="symbol">▤</span><b>Series</b></a>
+
+<a class="category" href="#series-library" style="--tone:#a36cff"><span class="symbol">▤</span><b>Web Series</b></a>
 <a class="category" href="#latest" style="--tone:#3de0ff"><span class="symbol">◉</span><b>Live TV</b></a>
 <a class="category" href="#series" style="--tone:#ffbd45"><span class="symbol">♛</span><b>Originals</b></a>
 <a class="category" href="#latest" style="--tone:#61d7ff"><span class="symbol">✧</span><b>Kids</b></a>
@@ -82,14 +82,14 @@ main{margin-left:104px;min-height:100vh}.topbar{height:86px;display:flex;align-i
 <a class="category" href="#latest" style="--tone:#6c9cff"><span class="symbol">▧</span><b>Documentary</b></a>
 <a class="category" href="#latest" style="--tone:#ffbd45"><span class="symbol">☆</span><b>Coming Soon</b></a>
 </div></section>
-<section class="section" id="movies">
-<div class="section-head"><div><div class="section-title"><h2>Inside the spotlight</h2></div><div class="section-sub">THE STORIES EVERYONE IS TALKING ABOUT</div></div><button class="view-all" onclick="notify('You are viewing the featured collection.')">VIEW ALL ↗</button></div>
+<section class="section" id="series-library">
+<div class="section-head"><div><div class="section-title"><h2>Popular Web Series</h2></div><div class="section-sub">EXPLORE YOUR NEXT FAVOURITE SERIES</div></div><button class="view-all" onclick="notify('You are viewing the featured collection.')">VIEW ALL ↗</button></div>
 <div class="shelf" id="trendingShelf">
-<article class="poster-card searchable"><div class="poster" style="--poster:radial-gradient(ellipse at 68% 18%,#d88b51,#593d43 35%,transparent 65%),linear-gradient(135deg,#142d4b,#111523 70%,#b54e22)"><span class="quality">4K</span><div class="poster-title"><small>G VIEW ORIGINAL</small>THE LAST EMPIRE</div></div><div class="poster-meta">Drama · 8 Episodes</div></article>
-<article class="poster-card searchable"><div class="poster" style="--poster:radial-gradient(ellipse at 72% 20%,#4d9ac1,#183653 45%,transparent 70%),linear-gradient(130deg,#10253c,#172033 70%,#254c6b)"><span class="quality">HD</span><div class="poster-title"><small>G VIEW SELECT</small>CITY OF DREAMS</div></div><div class="poster-meta">Thriller · 6 Episodes</div></article>
-<article class="poster-card searchable"><div class="poster" style="--poster:radial-gradient(ellipse at 70% 20%,#b45bb4,#4d2458 42%,transparent 70%),linear-gradient(130deg,#291637,#111323 72%,#5a2857)"><span class="quality">HD</span><div class="poster-title"><small>LOVE & LIFE</small>RAAT KA SAFAR</div></div><div class="poster-meta">Romance · 7 Episodes</div></article>
-<article class="poster-card searchable"><div class="poster" style="--poster:radial-gradient(ellipse at 72% 22%,#8da5b6,#273d50 38%,transparent 70%),linear-gradient(130deg,#142535,#101923 65%,#31546c)"><span class="quality">4K</span><div class="poster-title"><small>A G VIEW ACTION STORY</small>MISSION 21</div></div><div class="poster-meta">Action · 5 Episodes</div></article>
-<article class="poster-card searchable"><div class="poster" style="--poster:radial-gradient(ellipse at 70% 20%,#d99b80,#683d4c 38%,transparent 70%),linear-gradient(130deg,#2b263c,#171927 65%,#895a4c)"><span class="quality">HD</span><div class="poster-title"><small>HEARTS IN MOTION</small>DIL SE</div></div><div class="poster-meta">Romance · 9 Episodes</div></article>
+<article class="poster-card searchable"><div class="poster" style="--poster:radial-gradient(ellipse at 68% 18%,#d88b51,#593d43 35%,transparent 65%),linear-gradient(135deg,#142d4b,#111523 70%,#b54e22)"><span class="quality">4K</span><div class="poster-title"><small>G VIEW ORIGINAL</small>THE LAST EMPIRE</div></div><div class="poster-meta">Drama · 8 Episodes · Episode 1 FREE</div></article>
+<article class="poster-card searchable"><div class="poster" style="--poster:radial-gradient(ellipse at 72% 20%,#4d9ac1,#183653 45%,transparent 70%),linear-gradient(130deg,#10253c,#172033 70%,#254c6b)"><span class="quality">HD</span><div class="poster-title"><small>G VIEW SELECT</small>CITY OF DREAMS</div></div><div class="poster-meta">Thriller · 6 Episodes · Episode 1 FREE</div></article>
+<article class="poster-card searchable"><div class="poster" style="--poster:radial-gradient(ellipse at 70% 20%,#b45bb4,#4d2458 42%,transparent 70%),linear-gradient(130deg,#291637,#111323 72%,#5a2857)"><span class="quality">HD</span><div class="poster-title"><small>LOVE & LIFE</small>RAAT KA SAFAR</div></div><div class="poster-meta">Romance · 7 Episodes · Episode 1 FREE</div></article>
+<article class="poster-card searchable"><div class="poster" style="--poster:radial-gradient(ellipse at 72% 22%,#8da5b6,#273d50 38%,transparent 70%),linear-gradient(130deg,#142535,#101923 65%,#31546c)"><span class="quality">4K</span><div class="poster-title"><small>A G VIEW ACTION STORY</small>MISSION 21</div></div><div class="poster-meta">Action · 5 Episodes · Episode 1 FREE</div></article>
+<article class="poster-card searchable"><div class="poster" style="--poster:radial-gradient(ellipse at 70% 20%,#d99b80,#683d4c 38%,transparent 70%),linear-gradient(130deg,#2b263c,#171927 65%,#895a4c)"><span class="quality">HD</span><div class="poster-title"><small>HEARTS IN MOTION</small>DIL SE</div></div><div class="poster-meta">Romance · 9 Episodes · Episode 1 FREE</div></article>
 </div></section>
 <section class="section" id="series">
 <div class="section-head"><div><div class="section-title"><h2>Fresh chapters</h2></div><div class="section-sub">NEW WORLDS. NEW OBSESSIONS.</div></div><button class="view-all" onclick="notify('Showing the latest preview titles.')">ALL RELEASES ↗</button></div>
@@ -110,7 +110,7 @@ main{margin-left:104px;min-height:100vh}.topbar{height:86px;display:flex;align-i
 </div>
 <button class="btn-primary subscribe" onclick="notify('Subscription checkout is not connected yet.')">CHOOSE YOUR PLAN &nbsp; →</button>
 </section>
-<footer class="footer">G VIEW · YOUR STORY UNIVERSE · <a href="#" onclick="openProfile();return false">PROFILE</a><br><br>Preview experience — video streaming, accounts and payments are not connected yet.</footer>
+<footer class="footer">G VIEW · YOUR STORY UNIVERSE · <a href="#" onclick="openProfile();return false">PROFILE</a><br><br>Episode 1 of every web series is free. Remaining episodes require an active membership. Video streaming, accounts and payments will be connected soon.</footer>
 </div>
 </main>
 <nav class="mobile-nav" aria-label="Mobile navigation">
