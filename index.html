@@ -8,4 +8,41 @@
 </div></section>
 <section class="section" id="latest"><div class="head"><div><div class="eyebrow">COMING INTO FOCUS</div><h2>Stories on the horizon</h2><p>Fresh worlds are on their way.</p></div></div><div class="cards"><article><div class="poster p5"><span class="tag">COMING SOON</span><b>The<br>Last Hour</b></div><div class="info"><strong>The Last Hour</strong><small>Drama · Coming soon</small></div></article><article><div class="poster p6"><span class="tag">COMING SOON</span><b>No<br>Return</b></div><div class="info"><strong>No Return</strong><small>Suspense · Coming soon</small></div></article><article><div class="poster p7"><span class="tag">COMING SOON</span><b>Gold<br>Dust</b></div><div class="info"><strong>Gold Dust</strong><small>Mystery · Coming soon</small></div></article><article><div class="poster p8"><span class="tag">COMING SOON</span><b>Still<br>Water</b></div><div class="info"><strong>Still Water</strong><small>Drama · Coming soon</small></div></article></div></section>
 <section class="banner"><div><div class="eyebrow">ONE MEMBERSHIP. MORE STORIES.</div><h2>Your next obsession starts here.</h2><p>Unlock the full GView library after the free first episode. Pick a membership that works for you.</p></div><a class="btn gold" href="#plans">DISCOVER PLANS →</a></section>
-<section class="section" id="plans"><div class="head"><div><div class="eyebrow">GVIEW MEMBERSHIP</div><h2>Choose your access</h2><p>Episode 1 of every web series is free.</p></div></div><div class="plans"><article class="plan"><small>MONTHLY ACCESS</small><h3>₹99</h3><p>1 month membership</p></article><article class="plan feature"><small>POPULAR CHOICE</small><h3>₹299</h3><p>6 months membership</p></article><article class="plan"><small>BEST VALUE</small><h3>₹599</h3><p>1 year membership</p></article></div></section></main><footer class="foot"><span>© 2026 GVIEW · YOUR STORY UNIVERSE</span><span>WEB SERIES · MEMBERSHIP · HELP</span></footer><nav class="mobile"><a href="#home"><b>⌂</b>Home</a><a href="#series"><b>▤</b>Series</a><a href="#latest"><b>✦</b>Latest</a><a href="#plans"><b>♛</b>Plans</a></nav></body></html>
+<section class="section" id="plans"><div class="head"><div><div class="eyebrow">GVIEW MEMBERSHIP</div><h2>Choose your access</h2><p>Episode 1 of every web series is free.</p></div></div><div class="plans"><article class="plan"><small>MONTHLY ACCESS</small><h3>₹99</h3><p>1 month membership</p></article><article class="plan feature"><small>POPULAR CHOICE</small><h3>₹299</h3><p>6 months membership</p></article><article class="plan"><small>BEST VALUE</small><h3>₹599</h3><p>1 year membership</p></article></div></section></main><footer class="foot"><span>© 2026 GVIEW · YOUR STORY UNIVERSE</span><span>WEB SERIES · MEMBERSHIP · HELP</span></footer><nav class="mobile"><a href="#home"><b>⌂</b>Home</a><a href="#series"><b>▤</b>Series</a><a href="#latest"><b>✦</b>Latest</a><a href="#plans"><b>♛</b>Plans</a></nav><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+(async()=>{
+ const db=window.supabase.createClient("https://iqhelzbyvnfcpebvrcav.supabase.co","sb_publishable_48e-x-tJut8walxF-IDJ-Q_mQ72NGFL");
+ const seriesGrid=document.querySelector("#series .cards");
+ const {data:series,error}=await db.from("series").select("id,title,synopsis,genre,poster_url,status,release_year").eq("status","published").order("created_at",{ascending:false});
+ if(!error&&seriesGrid){
+  if(series?.length){
+   seriesGrid.innerHTML="";
+   series.forEach(item=>{
+    const article=document.createElement("article");
+    const poster=document.createElement("div");poster.className="poster";
+    if(item.poster_url){poster.style.backgroundImage="linear-gradient(0deg,#080a10ed,transparent 65%),url('"+item.poster_url.replace(/'/g,"%27")+"')";poster.style.backgroundSize="cover";poster.style.backgroundPosition="center"}
+    const tag=document.createElement("span");tag.className="tag";tag.textContent="GVIEW SERIES";
+    const free=document.createElement("span");free.className="free";free.textContent="EP 01 FREE";
+    const title=document.createElement("b");title.textContent=item.title;
+    poster.append(tag,free,title);
+    const info=document.createElement("div");info.className="info";
+    const strong=document.createElement("strong");strong.textContent=item.title;
+    const small=document.createElement("small");small.textContent=[(item.genre||[]).join(" · "),item.release_year].filter(Boolean).join(" · ")||"Web Series";
+    info.append(strong,small);article.append(poster,info);seriesGrid.append(article);
+   });
+  }else{
+   seriesGrid.innerHTML='<p style="color:#98a2b3;font-size:12px;grid-column:1/-1">Our first GView Originals are being prepared. Real series will appear here when published by the content team.</p>';
+  }
+ }
+ const {data:plans, error:planError}=await db.from("membership_plans").select("code,name,amount_paise,duration_days,active,display_order").eq("active",true).order("display_order");
+ if(!planError&&plans?.length){
+  const grid=document.querySelector("#plans .plans");grid.innerHTML="";
+  plans.forEach((plan,index)=>{
+   const card=document.createElement("article");card.className="plan"+(index===1?" feature":"");
+   const small=document.createElement("small");small.textContent=plan.name.toUpperCase()+" ACCESS";
+   const price=document.createElement("h3");price.textContent="₹"+(plan.amount_paise/100).toLocaleString("en-IN");
+   const p=document.createElement("p");p.textContent=plan.duration_days+" days membership";
+   card.append(small,price,p);grid.append(card);
+  });
+ }
+})();
+</script></body></html>
