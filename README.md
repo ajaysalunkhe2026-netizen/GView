@@ -12,10 +12,10 @@ GView is a web-series-first OTT product.
 ## Current branch
 - `index.html`: refreshed responsive storefront prototype.
 - `admin.html`: visual Command Center prototype.
-- `assets/gview-logo.svg`: existing brand asset.
+- `assets/gview-logo.svg`: existing brand asset.\n- `supabase/migrations/001_gview_core.sql`: reviewed starter schema for profiles, admin roles, series, seasons, episodes, plans, subscriptions, payment records, playback events and audit logs, with initial RLS policies.
 
 ## Important status
-The storefront and admin page are frontend prototypes only. They do not provide real accounts, persistent content management, payment processing, video playback, role enforcement or analytics. The admin page is not authenticated and must not be used for real operations. Never place provider secrets in browser code.
+The storefront and admin page are frontend prototypes only. They do not provide real accounts, persistent content management, payment processing, video playback, role enforcement or analytics. The admin page is a live UI preview, not a secure operational admin panel; do not enter real customer/payment data. The SQL migration is a repository artifact only and has NOT been applied to a Supabase project. Never place provider secrets in browser code.
 
 ## Recommended production architecture
 - Frontend: Next.js on Vercel.
