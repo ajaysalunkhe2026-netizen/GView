@@ -27,7 +27,7 @@ async function verifyAdmin(user){
  const roles=(data||[]).map(x=>x.role);
  if(!roles.includes("super_admin")&&!roles.includes("content_manager")) throw new Error("This account does not have GView admin permission. Ask the project owner to grant an admin role.");
  gate.style.display="none";
- document.querySelector(".sidefoot").innerHTML="SIGNED IN<br><b style='color:#fff'>"+user.email+"</b>";
+ document.querySelector(".sidefoot").innerHTML="SIGNED IN<br><b style='color:#fff'></b>";document.querySelector(".sidefoot b").textContent=user.email;
  document.querySelector(".preview").textContent="SECURE ADMIN SESSION";document.querySelector(".sidefoot").innerHTML="SIGNED IN<br><b style='color:#fff'></b>";document.querySelector(".sidefoot b").textContent=user.email;
  await loadSeries();
 }
