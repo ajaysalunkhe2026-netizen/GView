@@ -161,3 +161,24 @@ for each row execute function public.log_gview_admin_change();
 drop trigger if exists gview_audit_site_settings on public.site_settings;
 create trigger gview_audit_site_settings after insert or update or delete on public.site_settings
 for each row execute function public.log_gview_admin_change();
+
+
+-- The first episode in every season is the free sampler. This is enforced in
+-- the database so a client cannot publish a paid Episode 1 by bypassing the UI.
+create or replace function public.enforce_gview_first_episode_free()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.episode_number = 1 then
+    new.is_free := true;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists gview_first_episode_free on public.episodes;
+create trigger gview_first_episode_free
+before insert or update of episode_number, is_free on public.episodes
+for each row execute function public.enforce_gview_first_episode_free();
