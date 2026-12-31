@@ -21,9 +21,9 @@ export default {async fetch(req,env){
  try{
   if(url.pathname==="/health")return json({ok:true,service:"gview-api",database:"connected"},200,headers);
   if(url.pathname==="/api/admin/login"&&req.method==="POST"){
-   const b=await body(req);if(String(b.username||"").trim().toLowerCase()!=="akshay"||!env.ADMIN_PASSWORD_HASH)return json({error:"Invalid credentials"},401,headers);
+   const b=await body(req);if(String(b.username||"").trim().toLowerCase()!=="akshay")return json({error:"Invalid credentials"},401,headers);
    const a=await env.DB.prepare("SELECT id FROM admin_users WHERE username='Akshay' AND active=1").first();if(!a)return json({error:"Admin account is not provisioned"},503,headers);
-   const supplied=String(b.password||"");const [salt,expected]=String(env.ADMIN_PASSWORD_HASH).split(".");const key=await crypto.subtle.importKey("raw",enc(supplied),"PBKDF2",false,["deriveBits"]);const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:Uint8Array.from(atob(salt.replace(/-/g,"+").replace(/_/g,"/")+"=="),c=>c.charCodeAt(0)),iterations:210000,hash:"SHA-256"},key,256);if(b64u(bits)!==expected)return json({error:"Invalid credentials"},401,headers);
+   const supplied=String(b.password||"");const credential=await env.DB.prepare("SELECT salt,password_hash FROM admin_credentials WHERE admin_id=?").bind(a.id).first();if(!credential)return json({error:"Admin credentials are not configured"},503,headers);const saltBytes=Uint8Array.from(atob(credential.salt.replace(/-/g,"+").replace(/_/g,"/")+"=="),c=>c.charCodeAt(0));const key=await crypto.subtle.importKey("raw",enc(supplied),"PBKDF2",false,["deriveBits"]);const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:saltBytes,iterations:210000,hash:"SHA-256"},key,256);if(b64u(bits)!==credential.password_hash)return json({error:"Invalid credentials"},401,headers);
    const t=await createSession(env,"admin_id",a.id);return json({ok:true,admin:{username:"Akshay",role:"super_admin"}},200,{...headers,"set-cookie":cookie(t,43200)});
   }
   if(url.pathname==="/api/admin/logout"&&req.method==="POST"){const t=parseCookie(req.headers.get("cookie"));if(t)await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(await hash(t)).run();return json({ok:true},200,{...headers,"set-cookie":cookie("",0)})}
