@@ -2,7 +2,7 @@ const json=(data,status=200,headers={})=>new Response(JSON.stringify(data),{stat
 const enc=s=>new TextEncoder().encode(s);
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
 const hash=async s=>hex(await crypto.subtle.digest("SHA-256",enc(s)));
-const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replaceAll("+","-").replaceAll("/","_").replaceAll("=","");
 const token=()=>b64u(crypto.getRandomValues(new Uint8Array(32)));
 const cookie=(v,maxAge)=>`gview_session=${v}; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=${maxAge}`;
 const origins=["https://gview-git-feat-production-readiness-ajaysalunkhepqc.vercel.app","https://gview-hyaetyyvf-ajaysalunkhepqc.vercel.app","https://gview-lcyz1ordt-ajaysalunkhepqc.vercel.app","https://gview-git-main-ajaysalunkhepqc.vercel.app"];
