@@ -182,3 +182,27 @@ drop trigger if exists gview_first_episode_free on public.episodes;
 create trigger gview_first_episode_free
 before insert or update of episode_number, is_free on public.episodes
 for each row execute function public.enforce_gview_first_episode_free();
+
+
+-- Administrative read access is limited to roles that operate customer accounts.
+drop policy if exists "support and super admins read profiles" on public.profiles;
+create policy "support and super admins read profiles"
+on public.profiles for select to authenticated
+using (public.has_gview_role('super_admin') or public.has_gview_role('support_manager'));
+
+-- Only super admins may change pricing/catalog availability. Payments remain
+-- read-only in this release; gateway order creation and webhook handling are excluded.
+grant select on public.membership_plans to anon, authenticated;
+grant update on public.membership_plans to authenticated;
+drop policy if exists "super admins manage membership plans" on public.membership_plans;
+create policy "super admins manage membership plans"
+on public.membership_plans for update to authenticated
+using (public.has_gview_role('super_admin'))
+with check (public.has_gview_role('super_admin'));
+
+-- Super admins can inspect the role directory, but role grants are intentionally
+-- not exposed through the browser. They remain a trusted-owner operation.
+drop policy if exists "super admins read role directory" on public.user_roles;
+create policy "super admins read role directory"
+on public.user_roles for select to authenticated
+using (public.has_gview_role('super_admin'));
