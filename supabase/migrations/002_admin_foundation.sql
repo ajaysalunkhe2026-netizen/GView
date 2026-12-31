@@ -171,7 +171,10 @@ language plpgsql
 set search_path = ''
 as $$
 begin
-  if new.episode_number = 1 then
+  if new.episode_number = 1 and exists (
+    select 1 from public.seasons s
+    where s.id = new.season_id and s.season_number = 1
+  ) then
     new.is_free := true;
   end if;
   return new;
@@ -206,3 +209,14 @@ drop policy if exists "super admins read role directory" on public.user_roles;
 create policy "super admins read role directory"
 on public.user_roles for select to authenticated
 using (public.has_gview_role('super_admin'));
+
+
+-- Explicit Data API grants complement RLS; RLS alone does not expose a table.
+grant select on public.series, public.seasons, public.episodes to anon, authenticated;
+grant insert, update, delete on public.series, public.seasons, public.episodes to authenticated;
+grant select on public.profiles to authenticated;
+grant select on public.user_roles to authenticated;
+grant select, insert on public.admin_audit_logs to authenticated;
+grant select, insert on public.playback_events to authenticated;
+grant select on public.subscriptions, public.payment_orders to authenticated;
+grant select on public.video_assets to authenticated;
